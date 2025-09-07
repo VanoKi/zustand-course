@@ -1,13 +1,15 @@
 import {create} from "zustand/react";
 
 interface ICounterState {
-  value: number
+  count: number
   increment: () => void
   decrement: () => void
 }
 
 export const useCounterStore = create<ICounterState>()((set) => ({
-  value: 0,
-  increment: () => set((state) => ({value: state.value + 1})),
-  decrement: () => set((state) => ({value: state.value - 1}))
+  count: 0,
+  increment: () => set((state) => ({count: state.count + 1})),
+  decrement: () => set((state) => ({count: state.count - 1}))
 }))
+
+export const useCount = () = useCounterStore((state) => state.count)
